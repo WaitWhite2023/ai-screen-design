@@ -14,6 +14,11 @@
     "moduleDetection": "force",
     "noEmit": true,
 
+    /* Path alias，由 Vite 的 resolve.tsconfigPaths 复用，Vite 侧无需再配 alias */
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+
     /* Linting */
     "noUnusedLocals": true,
     "noUnusedParameters": true,
