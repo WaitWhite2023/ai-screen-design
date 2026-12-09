@@ -6,33 +6,77 @@
 -->
 
 <template>
-  <div class="bg-[#23272e] h-screen editor">
-    <header class="h-56 border-b border-[#30343d] header flex items-center px-20">
-      <div class="w-300">
+  <div class="h-screen editor">
+    <header class="h-56 border-b header flex items-center px-20">
+      <div :class="materialWidth">
         <toolbar-left />
       </div>
       <div class="flex-1 text-center">中</div>
-      <div class="w-300">右</div>
+      <div class="w-300">
+        <toolbar-right />
+      </div>
     </header>
 
     <main class="h-[calc(100%-56px)] flex w-full">
       <!-- Editor will be rendered here -->
       <!-- 物料 -->
-      <aside class="w-3xs border-r border-[#30343d]">aside</aside>
+      <MaterialPanel
+        class="w-3xs border-r overflow-hidden transition-all panel"
+        :style="{ width: materialWidth }"
+      />
       <!-- 图层 -->
-      <aside class="w-156 border-r border-[#30343d]">layer</aside>
+      <aside
+        class="w-156 border-r overflow-hidden transition-all panel"
+        :style="{ width: layoutWidth }"
+      >
+        图层
+      </aside>
       <!-- 画布 -->
       <div class="canvas flex-1">画布</div>
       <!-- 属性 -->
-      <aside class="w-3xs border-l border-[#30343d]">属性</aside>
+      <aside
+        class="w-3xs border-l overflow-hidden transition-all panel"
+        :style="{ width: propertyWidth }"
+      >
+        属性
+      </aside>
     </main>
   </div>
 </template>
 <script setup lang="ts">
+import { useEditorStore } from '../stores/editor.ts'
 import ToolbarLeft from './toolbar/ToolbarLeft.vue'
+import ToolbarRight from './toolbar/ToolbarRight.vue'
+import MaterialPanel from '@/panels/material/index.vue'
 
 defineOptions({
   name: 'ScreenEditor',
 })
+
+const editorStore = useEditorStore()
+
+const materialWidth = computed(() => {
+  return editorStore.panelVisible.material ? '260px' : '0'
+})
+
+const layoutWidth = computed(() => {
+  return editorStore.panelVisible.layer ? '160px' : '0'
+})
+
+const propertyWidth = computed(() => {
+  return editorStore.panelVisible.property ? '260px' : '0'
+})
 </script>
-<style scoped lang="scss"></style>
+<style scoped lang="scss">
+.editor {
+  background-color: var(--bg-color);
+
+  .header {
+    border-color: var(--border-color);
+  }
+
+  .panel {
+    border-color: var(--border-color);
+  }
+}
+</style>
