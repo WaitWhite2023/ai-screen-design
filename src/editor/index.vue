@@ -25,12 +25,11 @@
         :style="{ width: materialWidth }"
       />
       <!-- 图层 -->
-      <aside
+      <LayerPanel
         class="w-156 border-r overflow-hidden transition-all panel"
         :style="{ width: layoutWidth }"
       >
-        图层
-      </aside>
+      </LayerPanel>
       <!-- 画布 -->
       <div class="canvas flex-1">画布</div>
       <!-- 属性 -->
@@ -47,7 +46,8 @@
 import { useEditorStore } from '../stores/editor.ts'
 import ToolbarLeft from './toolbar/ToolbarLeft.vue'
 import ToolbarRight from './toolbar/ToolbarRight.vue'
-import MaterialPanel from '@/panels/material/index.vue'
+import MaterialPanel from '@/editor/panels/material/index.vue'
+import LayerPanel from '@/editor/panels/layer/index.vue'
 
 defineOptions({
   name: 'ScreenEditor',

@@ -52,4 +52,11 @@ export default defineConfig({
     // 复用 tsconfig.json 的 paths，避免 alias 与类型解析两处各配一份
     tsconfigPaths: true,
   },
+  css: {
+    preprocessorOptions: {
+      scss: {
+        additionalData: "@use '@/styles/function.scss' as *;",
+      },
+    },
+  },
 })
